@@ -4,44 +4,8 @@ A minimal backend project integrating the **Razorpay Payment Gateway** using Nod
 
 This project demonstrates Razorpay order creation, payment processing, Checkout signature verification, and webhook signature verification.
 
-## Tech Stack
+Also, I have used my own built npm package init to set up the prisma orm in this project.
 
-- Node.js
-- Express.js
-- PostgreSQL
-- Prisma ORM (v7)
-- Razorpay Node.js SDK
-- dotenv
-- Node.js Crypto module
-
-## Project Structure
-
-```text
-RazorPay_backend/
-│
-├── prisma/
-│   ├── schema.prisma
-│   └── migrations/
-│
-├── server.js
-├── package.json
-├── package-lock.json
-├── .env
-├── .env.example
-└── .gitignore
-```
-
-The backend logic is maintained in a single `server.js` file to keep the project simple and minimal.
-
-## Features
-
-- Create Razorpay payment orders.
-- Integrate Razorpay Checkout.
-- Verify payment signatures using HMAC SHA256.
-- Handle Razorpay webhooks.
-- Verify webhook signatures using HMAC SHA256.
-- Store order and payment information in PostgreSQL using Prisma ORM.
-- Handle invalid signatures and payment failures.
 
 ## Installation and Setup
 
