@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  }
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Order {
+  id              Int       @id @default(autoincrement())
+  razorpayOrderId String    @unique
+  amount          Int
+  currency        String    @default("INR")
+  status          String    @default("CREATED")
+  payments        Payment[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Payment {
+  id                Int      @id @default(autoincrement())
+  razorpayPaymentId String   @unique
+  orderId           Int
+  status            String
+  order             Order    @relation(fields: [orderId], references: [id])
+  createdAt         DateTime @default(now())
+}

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Razorpay Test Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <h2>Razorpay Test Payment</h2>
+  <button onclick="payNow()">Pay ₹500</button>
+
+  <script>
+    async function payNow() {
+      // 1. Create order through backend
+      const response = await fetch(
+        "http://localhost:3000/api/payment/create-order",
+        { method: "POST" }
+      );
+
+      const order = await response.json();
+
+      if (!response.ok) {
+        alert(order.message);
+        return;
+      }
+
+      // 2. Configure Razorpay Checkout
+      const options = {
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: "My Test Store",
+        description: "Test Payment",
+        order_id: order.orderId,
+
+        // 3. Handle successful payment
+        handler: async function (paymentResponse) {
+          const verifyResponse = await fetch(
+            "http://localhost:3000/api/payment/verify",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(paymentResponse)
+            }
+          );
+
+          const result = await verifyResponse.json();
+
+          alert(JSON.stringify(result, null, 2));
+        }
+      };
+
+      // 4. Open Razorpay Checkout
+      const razorpay = new Razorpay(options);
+
+      razorpay.on("payment.failed", function (response) {
+        alert("Payment failed: " +
+          response.error.description);
+      });
+
+      razorpay.open();
+    }
+  </script>
+</body>
+</html>
